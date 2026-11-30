@@ -252,13 +252,6 @@ export default function TripPlannerForm() {
           <textarea id="notes" value={notes} onChange={(event) => setNotes(event.target.value)} maxLength={4000} placeholder="A slower pace, a little birthday surprise, your must-try food spot…" rows={3} />
         </div>
 
-        {error && (
-          <div className={styles.errorMessage} role="alert">
-            <span>{error}</span>
-            {needsSignIn && <Link href="/api/auth/signin">Sign in to continue <span aria-hidden="true">↗</span></Link>}
-          </div>
-        )}
-
         <div className={styles.submitRow}>
           <span className={styles.formFootnote}><span aria-hidden="true">✦</span> Your trip, your pace. No cookie-cutter plans.</span>
           <button className={styles.submitButton} type="submit" disabled={isSubmitting}>
@@ -267,6 +260,13 @@ export default function TripPlannerForm() {
           </button>
         </div>
       </form>
+
+      {error && (
+        <div className={styles.errorMessage} role="alert">
+          <span>{error}</span>
+          {needsSignIn && <Link href="/api/auth/signin">Sign in to continue <span aria-hidden="true">↗</span></Link>}
+        </div>
+      )}
 
       {days && (
         <section className={styles.itinerary} aria-live="polite">

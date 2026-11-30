@@ -1,10 +1,12 @@
 import TripPlannerForm from "@/components/TripPlannerForm";
 import { auth } from "@/auth";
 import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import styles from "./page.module.css";
 
 async function AccountNav() {
+  await connection();
   const user = (await auth())?.user;
 
   return user ? (

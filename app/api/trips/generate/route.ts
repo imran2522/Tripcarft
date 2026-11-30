@@ -1,3 +1,4 @@
+import { NoObjectGeneratedError, TypeValidationError } from "ai";
 import { ObjectId } from "mongodb";
 import { z } from "zod";
 
@@ -76,6 +77,25 @@ const tripBriefSchema = z
 const requestSchema = z.strictObject({
   brief: tripBriefSchema,
 });
+
+function isShortDestinationGuideError(error: unknown): boolean {
+  const validationError = NoObjectGeneratedError.isInstance(error)
+    ? error.cause
+    : error;
+  if (
+    !TypeValidationError.isInstance(validationError) ||
+    !(validationError.cause instanceof z.ZodError)
+  ) {
+    return false;
+  }
+
+  return validationError.cause.issues.some(
+    (issue) =>
+      issue.path[0] === "chunks" &&
+      issue.path[2] === "text" &&
+      issue.message === "Guide chunks must contain 30 to 120 words.",
+  );
+}
 
 export async function POST(request: Request): Promise<Response> {
   const sessionUser = (await auth())?.user;
@@ -272,6 +292,15 @@ export async function POST(request: Request): Promise<Response> {
     console.error("Trip itinerary generation and save failed:", error);
     if (isRateLimitError(error)) {
       return Response.json({ error: AI_QUOTA_BUSY_MESSAGE }, { status: 429 });
+    }
+    if (isShortDestinationGuideError(error)) {
+      return Response.json(
+        {
+          error:
+            "The generated destination guide did not meet the content requirements. Each section must contain at least 30 words. Please try again.",
+        },
+        { status: 502 },
+      );
     }
 
     return Response.json(
