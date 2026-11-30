@@ -1,0 +1,76 @@
+.loading,
+.error {
+  display: grid;
+  min-height: 60vh;
+  place-items: center;
+  padding: 32px 20px;
+  color: #193c39;
+}
+
+.loadingContent,
+.errorContent {
+  display: flex;
+  max-width: 440px;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.loadingContent p,
+.errorContent p {
+  margin: 0;
+  color: #718078;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid #dfe9e2;
+  border-top-color: #246a5d;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.errorEyebrow {
+  color: #b27854;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.errorContent h1 {
+  margin: 0;
+  font-size: clamp(24px, 5vw, 36px);
+  font-weight: 600;
+}
+
+.retryButton {
+  margin-top: 8px;
+  border: 0;
+  border-radius: 7px;
+  padding: 11px 18px;
+  color: #fffefa;
+  background: #246a5d;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.retryButton:hover {
+  background: #193c39;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}

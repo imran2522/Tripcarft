@@ -205,7 +205,7 @@ export default function TripChatPanel({
             <div className={styles.message}>Try: “Add a slower morning to day two.”</div>
           )}
         </div>
-        <form className={styles.chatForm} onSubmit={submitEdit}>
+        <form className={styles.chatForm} onSubmit={submitEdit} aria-busy={isSending}>
           <label>
             Day
             <select value={dayNumber} onChange={(event) => setDayNumber(Number(event.target.value))}>
@@ -230,6 +230,11 @@ export default function TripChatPanel({
           <button className={styles.sendButton} type="submit" disabled={isSending || !instruction.trim()}>
             {isSending ? "Updating…" : "Update itinerary"}
           </button>
+          {isSending && (
+            <span className={styles.aiStatus} role="status" aria-live="polite">
+              TripCraft is updating this day…
+            </span>
+          )}
         </form>
       </aside>
     </>

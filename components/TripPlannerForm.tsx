@@ -174,7 +174,7 @@ export default function TripPlannerForm() {
         <span className={styles.formDecor} aria-hidden="true">✳</span>
       </div>
 
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} aria-busy={isSubmitting}>
         <div className={styles.field}>
           <label htmlFor="city">Where do you want to go?</label>
           <div className={styles.cityInputWrap}>
@@ -260,6 +260,12 @@ export default function TripPlannerForm() {
           </button>
         </div>
       </form>
+
+      {isSubmitting && (
+        <p className={styles.aiStatus} role="status" aria-live="polite">
+          We&apos;re putting your itinerary together. This can take a little while.
+        </p>
+      )}
 
       {error && (
         <div className={styles.errorMessage} role="alert">
