@@ -844,6 +844,13 @@
   line-height: 1.6;
 }
 
+.privacyReminder {
+  margin: 8px 0 0;
+  color: #74817b;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
 .errorMessage {
   display: flex;
   align-items: center;

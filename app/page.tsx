@@ -39,6 +39,7 @@ export default function Home() {
         <nav className={styles.nav} aria-label="Main navigation">
           <a href="#how-it-works">How it works</a>
           <a href="#plan">Your trip</a>
+          <Link href="/share/example-istanbul-3-days">Example itinerary</Link>
           <Link href="/trips">My trips</Link>
           <Suspense fallback={<span className={styles.signIn} aria-hidden="true">Account</span>}>
             <AccountNav />

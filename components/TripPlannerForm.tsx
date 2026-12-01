@@ -249,7 +249,10 @@ export default function TripPlannerForm() {
 
         <div className={styles.field}>
           <label htmlFor="notes">Anything else we should know? <span>(optional)</span></label>
-          <textarea id="notes" value={notes} onChange={(event) => setNotes(event.target.value)} maxLength={4000} placeholder="A slower pace, a little birthday surprise, your must-try food spot…" rows={3} />
+          <textarea id="notes" aria-describedby="notes-privacy" value={notes} onChange={(event) => setNotes(event.target.value)} maxLength={4000} placeholder="A slower pace, a favorite type of food, or places you'd like to visit…" rows={3} />
+          <p className={styles.privacyReminder} id="notes-privacy">
+            Don&apos;t include personal or sensitive details like your full name, contact information, home address, or passport details. Your trip brief is sent to an AI provider; free-tier content may be used to improve its services.
+          </p>
         </div>
 
         <div className={styles.submitRow}>
